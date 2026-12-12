@@ -1,0 +1,51 @@
+{
+  "$schema": "https://www.raycast.com/schemas/extension.json",
+  "name": "clipboard-nth",
+  "title": "Clipboard Nth",
+  "description": "Paste the nth item or nth pinned item from your clipboard history.",
+  "author": "twio142",
+  "license": "MIT",
+  "categories": [
+    "Productivity"
+  ],
+  "icon": "extension-icon.png",
+  "commands": [
+    {
+      "name": "paste-item",
+      "title": "Paste Clipboard Item",
+      "description": "Paste the nth clipboard item, or the nth pinned item (Tinycast only), into the frontmost app.",
+      "mode": "no-view",
+      "arguments": [
+        {
+          "name": "index",
+          "placeholder": "1",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "kind",
+          "placeholder": "Kind",
+          "type": "dropdown",
+          "required": false,
+          "data": [
+            { "title": "Item", "value": "recent" },
+            { "title": "Pinned Item", "value": "pinned" }
+          ]
+        }
+      ]
+    }
+  ],
+  "scripts": {
+    "build": "ray build -e dist",
+    "dev": "ray develop"
+  },
+  "dependencies": {
+    "@raycast/api": "^1.100.0",
+    "@raycast/utils": "^2.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "typescript": "^5.6.0"
+  }
+}
